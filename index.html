@@ -412,10 +412,10 @@ h1 .ln>span{display:block;transform:translateY(108%);transition:transform 1.2s v
   .build-in,.book-in{grid-template-columns:1fr}
   .hero-copy>*{max-width:none}
   .hero-sub{margin-top:1.25rem;gap:1.25rem}
-  .hero-shade{background:linear-gradient(0deg,rgba(11,9,8,.94) 0%,rgba(11,9,8,.75) 38%,rgba(11,9,8,0) 62%)}
+  .hero-shade{background:linear-gradient(180deg,rgba(11,9,8,.9) 0%,rgba(11,9,8,.6) 45%,rgba(11,9,8,0) 70%)}
   .hero-end{flex-direction:column;align-items:flex-start}
   .hero-hint{display:none}
-  .hero-copy{bottom:calc(2.5rem + env(safe-area-inset-bottom))}
+  .hero-copy{top:88px;bottom:auto}
   .craft-st{grid-template-columns:1fr;grid-template-rows:52svh auto;align-items:start;gap:0;padding-top:80px}
   .craft-copy h2{display:none}
   .cs{margin-top:.5rem;height:10rem}
@@ -774,9 +774,9 @@ function heroLayout(){
   rw = Math.max(HW, HH * 1.5); rh = rw / 1.5; rl = (HW - rw) / 2; rt = (HH - rh) / 2;
   Object.assign(room.style, {width: rw + 'px', height: rh + 'px', left: rl + 'px', top: rt + 'px', transformOrigin: `${FX*100}% ${FY*100}%`});
   const wide = HW > HH * 1.05;
-  // phones: the door stands in the space between the header and the headline, never behind the copy
-  const bot = wide ? HH : hCopy.offsetTop - 18;
-  const ah = wide ? Math.min(HH * .8, Math.min(HW * .34, HH * .62) * 1.65) : Math.min(bot - 92, HW * .74 * 1.65);
+  // phones: the copy sits at the top, the door stands on the floor below it and never runs behind the text
+  const bot = HH;
+  const ah = wide ? Math.min(HH * .8, Math.min(HW * .34, HH * .62) * 1.65) : Math.min(HH - (hCopy.offsetTop + hCopy.offsetHeight + 24), HW * .74 * 1.65);
   const aw = wide ? Math.min(HW * .34, HH * .62) : ah / 1.65;
   A = {cx: wide ? HW * .7 : HW / 2, bot, aw, ah, ox: wide ? HW * .7 : HW / 2, oy: bot - ah * .48};
   wall.setAttribute('viewBox', `0 0 ${HW} ${HH}`);
