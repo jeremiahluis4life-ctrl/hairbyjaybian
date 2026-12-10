@@ -414,6 +414,8 @@ h1 .ln>span{display:block;transform:translateY(108%);transition:transform 1.2s v
   .hero-sub{margin-top:1.25rem;gap:1.25rem}
   .hero-shade{background:linear-gradient(0deg,rgba(11,9,8,.94) 0%,rgba(11,9,8,.75) 38%,rgba(11,9,8,0) 62%)}
   .hero-end{flex-direction:column;align-items:flex-start}
+  .hero-hint{display:none}
+  .hero-copy{bottom:calc(2.5rem + env(safe-area-inset-bottom))}
   .craft-st{grid-template-columns:1fr;grid-template-rows:52svh auto;align-items:start;gap:0;padding-top:80px}
   .craft-copy h2{display:none}
   .cs{margin-top:.5rem;height:10rem}
@@ -772,8 +774,11 @@ function heroLayout(){
   rw = Math.max(HW, HH * 1.5); rh = rw / 1.5; rl = (HW - rw) / 2; rt = (HH - rh) / 2;
   Object.assign(room.style, {width: rw + 'px', height: rh + 'px', left: rl + 'px', top: rt + 'px', transformOrigin: `${FX*100}% ${FY*100}%`});
   const wide = HW > HH * 1.05;
-  const aw = wide ? Math.min(HW * .34, HH * .62) : HW * .74, ah = Math.min(wide ? HH * .8 : HH * .6, aw * 1.65);
-  A = {cx: wide ? HW * .7 : HW / 2, bot: HH, aw, ah, ox: wide ? HW * .7 : HW / 2, oy: HH - ah * .48};
+  // phones: the door stands in the space between the header and the headline, never behind the copy
+  const bot = wide ? HH : hCopy.offsetTop - 18;
+  const ah = wide ? Math.min(HH * .8, Math.min(HW * .34, HH * .62) * 1.65) : Math.min(bot - 92, HW * .74 * 1.65);
+  const aw = wide ? Math.min(HW * .34, HH * .62) : ah / 1.65;
+  A = {cx: wide ? HW * .7 : HW / 2, bot, aw, ah, ox: wide ? HW * .7 : HW / 2, oy: bot - ah * .48};
   wall.setAttribute('viewBox', `0 0 ${HW} ${HH}`);
   Object.assign(doors.style, {left: A.cx - aw / 2 + 'px', top: A.bot - ah + 'px', width: aw + 'px', height: ah + 'px', transformOrigin: `${A.ox - (A.cx - aw / 2)}px ${A.oy - (A.bot - ah)}px`, perspectiveOrigin: '50% 60%'});
   leaves[0].innerHTML = leafSVG('l', aw / 2, ah); leaves[1].innerHTML = leafSVG('r', aw / 2, ah);
@@ -828,6 +833,7 @@ addEventListener('scroll', heroKick, {passive:true});
 addEventListener('resize', heroLayout);
 new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; heroKick(); }).observe(hero);
 heroLayout(); hp = heroTarget(); heroPaint(hp);
+document.fonts?.ready.then(heroLayout);
 
 /* ---------- Marquee (speeds up with scroll) ---------- */
 const bead = '<svg width="18" height="26" viewBox="0 0 18 26"><ellipse cx="9" cy="13" rx="8" ry="12" fill="#d9a85b"/><ellipse cx="6" cy="8" rx="2.5" ry="4" fill="#f3d9a6" opacity=".7"/><rect x="8" y="0" width="2" height="26" fill="#120e0c" opacity=".35"/></svg>';
